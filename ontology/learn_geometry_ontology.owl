@@ -1,0 +1,2533 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="https://w3id.org/learn-geometry/ontology#"
+     xml:base="https://w3id.org/learn-geometry/ontology"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:dcterms="http://purl.org/dc/terms/">
+    <owl:Ontology rdf:about="https://w3id.org/learn-geometry/ontology#LearnGeometryOntology">
+        <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-25</dcterms:created>
+        <dcterms:description>OWL 2 ontology for basic geometry instruction and adaptive tutoring.</dcterms:description>
+        <dcterms:language>en</dcterms:language>
+        <dcterms:title>Learn Geometry: Domain and Tutoring Ontology</dcterms:title>
+        <rdfs:comment>A domain ontology for an ontology-based intelligent tutoring system teaching elementary learners basic two-dimensional geometry, shape properties, perimeter and area. The ontology supports curriculum organisation, question tagging, feedback, learner modelling, progress tracking and rule-guided adaptive recommendations. Calculation scope is deliberately limited to squares and rectangles.</rdfs:comment>
+        <rdfs:label>Learn Geometry Educational Ontology</rdfs:label>
+        <owl:versionInfo>1.0</owl:versionInfo>
+        <competencyQuestion>What feedback or hint is associated with a question?</competencyQuestion>
+        <competencyQuestion>What is a learner&apos;s estimated mastery of a topic?</competencyQuestion>
+        <competencyQuestion>What properties distinguish a square from a rectangle?</competencyQuestion>
+        <competencyQuestion>Which 2D shapes are included in the shape-identification module?</competencyQuestion>
+        <competencyQuestion>Which adaptive rule should be considered when a learner repeatedly answers perimeter questions incorrectly?</competencyQuestion>
+        <competencyQuestion>Which formulas are used to calculate the area of a square and rectangle?</competencyQuestion>
+        <competencyQuestion>Which formulas are used to calculate the perimeter of a square and rectangle?</competencyQuestion>
+        <competencyQuestion>Which learning activity is recommended by a given adaptive rule?</competencyQuestion>
+        <competencyQuestion>Which learning objectives belong to each module?</competencyQuestion>
+        <competencyQuestion>Which questions assess a particular learning topic?</competencyQuestion>
+        <designNote>Adaptive decisions are represented as rule individuals and metadata; the Python tutoring engine must execute the rules.</designNote>
+        <designNote>Learner identifiers should be pseudonymous. Avoid storing names or sensitive personal information unless necessary and appropriately protected.</designNote>
+        <designNote>Numeric answer checking, unit conversion and formula execution should be implemented and tested in application logic; OWL class/property axioms alone do not perform arithmetic.</designNote>
+        <designNote>Scope: no perimeter or area formula is asserted for triangles or circles in this ontology.</designNote>
+        <designNote>Scope: perimeter and area calculation are restricted to squares and rectangles.</designNote>
+        <designNote>Scope: shape identification includes square, rectangle, triangle and circle.</designNote>
+        <designNote>Some properties are intentionally broad and should be refined with domain/range review during Protégé validation if the implementation requires stricter modelling.</designNote>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.org/dc/terms/created -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/created"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/description -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/description"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/language -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/language"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/title -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#competencyQuestion -->
+
+    <owl:AnnotationProperty rdf:about="https://w3id.org/learn-geometry/ontology#competencyQuestion"/>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#designNote -->
+
+    <owl:AnnotationProperty rdf:about="https://w3id.org/learn-geometry/ontology#designNote"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#date -->
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#appliesToShape -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#appliesToShape">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricFormula"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricShape"/>
+        <rdfs:comment>Identifies the shape types to which a formula applies.</rdfs:comment>
+        <rdfs:label>applies to shape</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#attemptProducesAnswer -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#attemptProducesAnswer">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#LearningAttempt"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#Answer"/>
+        <rdfs:comment>Links an attempt to the submitted answer.</rdfs:comment>
+        <rdfs:label>attempt produces answer</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#attemptedQuestion -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#attemptedQuestion">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#LearningAttempt"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#Question"/>
+        <rdfs:comment>Identifies the question involved in an attempt.</rdfs:comment>
+        <rdfs:label>attempted question</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#containsTopic -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#containsTopic">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#LearningModule"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#LearningTopic"/>
+        <rdfs:comment>Links a module to a topic it covers.</rdfs:comment>
+        <rdfs:label>contains topic</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#depictsShape -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#depictsShape">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#VisualRepresentation"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricShape"/>
+        <rdfs:comment>Identifies the shape represented by a visual resource.</rdfs:comment>
+        <rdfs:label>depicts shape</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#feedbackForObjective -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#feedbackForObjective">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Feedback"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#LearningObjective"/>
+        <rdfs:comment>Identifies the objective addressed by feedback.</rdfs:comment>
+        <rdfs:label>feedback for objective</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasActivity -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasActivity">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#LearningDesign"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#LearningActivity"/>
+        <rdfs:comment>Associates a topic or module with a learning activity.</rdfs:comment>
+        <rdfs:label>has activity</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasAssessment -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasAssessment">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#LearningDesign"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#Assessment"/>
+        <rdfs:comment>Associates a module or topic with an assessment.</rdfs:comment>
+        <rdfs:label>has assessment</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasComponent -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasComponent">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricShape"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricComponent"/>
+        <rdfs:comment>Connects a shape to one of its geometric components.</rdfs:comment>
+        <rdfs:label>has component</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasCorrectAnswer -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasCorrectAnswer">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Question"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#Answer"/>
+        <rdfs:comment>Links a question to its model answer.</rdfs:comment>
+        <rdfs:label>has correct answer</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasCorrectOption -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasCorrectOption">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#MultipleChoiceQuestion"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#AnswerOption"/>
+        <rdfs:comment>Identifies the correct option for a multiple-choice question.</rdfs:comment>
+        <rdfs:label>has correct option</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasDifficulty -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasDifficulty">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#LearningActivity"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#DifficultyLevel"/>
+        <rdfs:comment>Associates an activity or question with a difficulty level.</rdfs:comment>
+        <rdfs:label>has difficulty</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasFormula -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasFormula">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#MeasurementConcept"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricFormula"/>
+        <rdfs:comment>Links a measurement concept to a formula used to calculate it.</rdfs:comment>
+        <rdfs:label>has formula</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasGeometricProperty -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasGeometricProperty">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricEntity"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricProperty"/>
+        <rdfs:comment>Associates an entity with a descriptive geometric property.</rdfs:comment>
+        <rdfs:label>has geometric property</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasHint -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasHint">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Question"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#Hint"/>
+        <rdfs:comment>Associates a question or activity with a hint.</rdfs:comment>
+        <rdfs:label>has hint</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasKnowledgeState -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasKnowledgeState">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Learner"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#KnowledgeState"/>
+        <rdfs:comment>Links a learner to a topic-specific knowledge state.</rdfs:comment>
+        <rdfs:label>has knowledge state</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasMasteryLevel -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasMasteryLevel">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#KnowledgeState"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#MasteryLevel"/>
+        <rdfs:comment>Associates a knowledge state with a mastery classification.</rdfs:comment>
+        <rdfs:label>has mastery level</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasMeasurementConcept -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasMeasurementConcept">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricEntity"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#MeasurementConcept"/>
+        <rdfs:comment>Associates a shape or topic with a measurement concept.</rdfs:comment>
+        <rdfs:label>has measurement concept</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasModule -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasModule">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#LearningDesign"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#LearningModule"/>
+        <rdfs:comment>Links the application to a learning module.</rdfs:comment>
+        <rdfs:label>has module</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasObjective -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasObjective">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#LearningDesign"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#LearningObjective"/>
+        <rdfs:comment>Associates a module or activity with a learning objective.</rdfs:comment>
+        <rdfs:label>has objective</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasOption -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasOption">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#MultipleChoiceQuestion"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#AnswerOption"/>
+        <rdfs:comment>Links a multiple-choice question to its answer options.</rdfs:comment>
+        <rdfs:label>has option</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasPrerequisite -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasPrerequisite">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#LearningTopic"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#LearningTopic"/>
+        <rdfs:comment>Indicates a topic or objective that should be understood first.</rdfs:comment>
+        <rdfs:label>has prerequisite</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasProgressRecord -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasProgressRecord">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Learner"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#ProgressRecord"/>
+        <rdfs:comment>Links a learner to a progress summary.</rdfs:comment>
+        <rdfs:label>has progress record</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasQuestion -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasQuestion">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Assessment"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#Question"/>
+        <rdfs:comment>Links an assessment to one of its questions.</rdfs:comment>
+        <rdfs:label>has question</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasUnit -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasUnit">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#MeasurementConcept"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#UnitOfMeasure"/>
+        <rdfs:comment>Specifies the unit used for a measurement or answer.</rdfs:comment>
+        <rdfs:label>has unit</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#knowledgeAbout -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#knowledgeAbout">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#KnowledgeState"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#LearningTopic"/>
+        <rdfs:comment>Identifies the topic represented by a knowledge state.</rdfs:comment>
+        <rdfs:label>knowledge about</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#nextTopic -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#nextTopic">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#LearningTopic"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#LearningTopic"/>
+        <rdfs:comment>Indicates a suggested subsequent topic in a learning sequence.</rdfs:comment>
+        <rdfs:label>next topic</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#progressForModule -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#progressForModule">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#ProgressRecord"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#LearningModule"/>
+        <rdfs:comment>Identifies the module summarised by a progress record.</rdfs:comment>
+        <rdfs:label>progress for module</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#receivesFeedback -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#receivesFeedback">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Answer"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#Feedback"/>
+        <rdfs:comment>Links a learner answer or attempt to feedback.</rdfs:comment>
+        <rdfs:label>receives feedback</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#recommendedForLearner -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#recommendedForLearner">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Recommendation"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#Learner"/>
+        <rdfs:comment>Identifies the learner for whom an activity is recommended.</rdfs:comment>
+        <rdfs:label>recommended for learner</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#recommendsActivity -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#recommendsActivity">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Recommendation"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#LearningActivity"/>
+        <rdfs:comment>Links an adaptive recommendation to a learning activity.</rdfs:comment>
+        <rdfs:label>recommends activity</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#recordsAttempt -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#recordsAttempt">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Learner"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#LearningAttempt"/>
+        <rdfs:comment>Links a learner to a learning attempt.</rdfs:comment>
+        <rdfs:label>records attempt</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#respondsToQuestion -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#respondsToQuestion">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Answer"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#Question"/>
+        <rdfs:comment>Links a learner response to the question being answered.</rdfs:comment>
+        <rdfs:label>responds to question</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#submittedBy -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#submittedBy">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Answer"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#Learner"/>
+        <rdfs:comment>Identifies the learner who submitted an answer.</rdfs:comment>
+        <rdfs:label>submitted by</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#supportsObjective -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#supportsObjective">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#LearningActivity"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#LearningObjective"/>
+        <rdfs:comment>Identifies the objective supported by an activity or resource.</rdfs:comment>
+        <rdfs:label>supports objective</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#teachesConcept -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#teachesConcept">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#LearningDesign"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricEntity"/>
+        <rdfs:comment>Links instructional content to the concept it teaches.</rdfs:comment>
+        <rdfs:label>teaches concept</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#triggeredByRule -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#triggeredByRule">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Recommendation"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#AdaptiveRule"/>
+        <rdfs:comment>Identifies the adaptive rule that generated a recommendation.</rdfs:comment>
+        <rdfs:label>triggered by rule</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#usesResource -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#usesResource">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#LearningActivity"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#LearningResource"/>
+        <rdfs:comment>Links an activity to a learning resource.</rdfs:comment>
+        <rdfs:label>uses resource</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#usesStrategy -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/learn-geometry/ontology#usesStrategy">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#AdaptiveRule"/>
+        <rdfs:range rdf:resource="https://w3id.org/learn-geometry/ontology#TutoringStrategy"/>
+        <rdfs:comment>Links a tutoring process or rule to a tutoring strategy.</rdfs:comment>
+        <rdfs:label>uses strategy</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#allSidesEqual -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#allSidesEqual">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Polygon"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment>Whether all sides have equal length.</rdfs:comment>
+        <rdfs:label>all sides equal</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#attemptCount -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#attemptCount">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#KnowledgeState"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>The number of attempts recorded for a topic or learner.</rdfs:comment>
+        <rdfs:label>attempt count</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#attemptDateTime -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#attemptDateTime">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#LearningAttempt"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment>The date and time at which an attempt occurred.</rdfs:comment>
+        <rdfs:label>attempt date time</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#correctAttemptCount -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#correctAttemptCount">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#KnowledgeState"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>The number of correct attempts recorded.</rdfs:comment>
+        <rdfs:label>correct attempt count</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#description -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#description">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>A human-readable description.</rdfs:comment>
+        <rdfs:label>description</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#difficultyLabel -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#difficultyLabel">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#DifficultyLevel"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>A display label for difficulty.</rdfs:comment>
+        <rdfs:label>difficulty label</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#estimatedDurationMinutes -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#estimatedDurationMinutes">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#LearningActivity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Estimated time required for an activity.</rdfs:comment>
+        <rdfs:label>estimated duration minutes</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#expectedAnswer -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#expectedAnswer">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Question"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>The expected answer in text or numeric form.</rdfs:comment>
+        <rdfs:label>expected answer</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#feedbackText -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#feedbackText">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Feedback"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>The feedback message displayed to a learner.</rdfs:comment>
+        <rdfs:label>feedback text</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#formulaExpression -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#formulaExpression">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricFormula"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>A machine-readable or display-ready formula expression.</rdfs:comment>
+        <rdfs:label>formula expression</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#formulaText -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#formulaText">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricFormula"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>A human-readable mathematical formula.</rdfs:comment>
+        <rdfs:label>formula text</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasParallelPairs -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasParallelPairs">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Quadrilateral"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>The number of pairs of parallel sides.</rdfs:comment>
+        <rdfs:label>has parallel pairs</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hasRightAngles -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#hasRightAngles">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Quadrilateral"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment>Whether the shape has right angles.</rdfs:comment>
+        <rdfs:label>has right angles</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#hintText -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#hintText">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Hint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>The hint presented to guide the learner.</rdfs:comment>
+        <rdfs:label>hint text</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#isActive -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#isActive">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#LearningDesign"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment>Whether a resource, rule or activity is active.</rdfs:comment>
+        <rdfs:label>is active</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#isCorrect -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#isCorrect">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Answer"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment>Whether a submitted answer is correct.</rdfs:comment>
+        <rdfs:label>is correct</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#isCorrectOption -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#isCorrectOption">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#AnswerOption"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment>Whether an answer option is correct.</rdfs:comment>
+        <rdfs:label>is correct option</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#learnerDisplayName -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#learnerDisplayName">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Learner"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>A learner&apos;s chosen display name; avoid storing unnecessary personal data.</rdfs:comment>
+        <rdfs:label>learner display name</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#learnerIdentifier -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#learnerIdentifier">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Learner"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>A pseudonymous application identifier for a learner.</rdfs:comment>
+        <rdfs:label>learner identifier</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#learningOutcomeText -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#learningOutcomeText">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#LearningObjective"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>The text of a measurable learning outcome.</rdfs:comment>
+        <rdfs:label>learning outcome text</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#masteryScore -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#masteryScore">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#KnowledgeState"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:comment>A normalised mastery estimate, conventionally from 0.0 to 1.0.</rdfs:comment>
+        <rdfs:label>mastery score</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#measurementValue -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#measurementValue">
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#MeasurementConcept"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:comment>A numeric measurement value.</rdfs:comment>
+        <rdfs:label>measurement value</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#numberOfSidesValue -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#numberOfSidesValue">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Polygon"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>The number of straight sides of a polygon.</rdfs:comment>
+        <rdfs:label>number of sides value</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#numberOfVerticesValue -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#numberOfVerticesValue">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Polygon"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>The number of vertices of a polygon.</rdfs:comment>
+        <rdfs:label>number of vertices value</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#oppositeSidesEqual -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#oppositeSidesEqual">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Quadrilateral"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment>Whether opposite sides have equal length.</rdfs:comment>
+        <rdfs:label>opposite sides equal</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#optionText -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#optionText">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#AnswerOption"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>The text of an answer option.</rdfs:comment>
+        <rdfs:label>option text</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#progressPercentage -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#progressPercentage">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#ProgressRecord"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:comment>A completion percentage from 0 to 100.</rdfs:comment>
+        <rdfs:label>progress percentage</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#questionText -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#questionText">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Question"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>The text presented to a learner.</rdfs:comment>
+        <rdfs:label>question text</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#recommendationReason -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#recommendationReason">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#Recommendation"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>A concise explanation for an adaptive recommendation.</rdfs:comment>
+        <rdfs:label>recommendation reason</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ruleActionText -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#ruleActionText">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#AdaptiveRule"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>A human-readable description of the action taken by an adaptive rule.</rdfs:comment>
+        <rdfs:label>rule action text</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ruleConditionText -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#ruleConditionText">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#AdaptiveRule"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>A human-readable description of the condition in an adaptive rule.</rdfs:comment>
+        <rdfs:label>rule condition text</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#scoreValue -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#scoreValue">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#LearningAttempt"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:comment>A numeric score obtained in an attempt.</rdfs:comment>
+        <rdfs:label>score value</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#sequenceNumber -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#sequenceNumber">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#LearningDesign"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Position in a learning sequence.</rdfs:comment>
+        <rdfs:label>sequence number</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#symbol -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#symbol">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricEntity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>A conventional mathematical symbol.</rdfs:comment>
+        <rdfs:label>symbol</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#unitSymbol -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/learn-geometry/ontology#unitSymbol">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/learn-geometry/ontology#UnitOfMeasure"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>The conventional symbol for a measurement unit.</rdfs:comment>
+        <rdfs:label>unit symbol</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#AdaptiveRule -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#AdaptiveRule">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#TutoringStrategy"/>
+        <rdfs:comment>A condition-action rule used to adapt tutoring support.</rdfs:comment>
+        <rdfs:label>Adaptive rule</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Angle -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Angle">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricComponent"/>
+        <rdfs:comment>The amount of turn between two rays or line segments meeting at a point.</rdfs:comment>
+        <rdfs:label>Angle</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Answer -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Answer">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#Assessment"/>
+        <rdfs:comment>A learner-submitted response to a question.</rdfs:comment>
+        <rdfs:label>Answer</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#AnswerOption -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#AnswerOption">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#Assessment"/>
+        <rdfs:comment>A possible response option for a multiple-choice question.</rdfs:comment>
+        <rdfs:label>Answer option</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Area -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Area">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#MeasurementConcept"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/learn-geometry/ontology#Perimeter"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#AreaFormula -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#AreaFormula">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricFormula"/>
+        <rdfs:comment>A formula for calculating area.</rdfs:comment>
+        <rdfs:label>Area formula</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Assessment -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Assessment">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#LearningDesign"/>
+        <rdfs:comment>A structured activity used to evaluate learning.</rdfs:comment>
+        <rdfs:label>Assessment</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#CalculationQuestion -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#CalculationQuestion">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#Question"/>
+        <rdfs:comment>A question requiring a mathematical calculation.</rdfs:comment>
+        <rdfs:label>Calculation question</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Circle -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Circle">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricShape"/>
+        <rdfs:comment>A plane figure whose boundary consists of points equidistant from its centre.</rdfs:comment>
+        <rdfs:label>Circle</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#CorrectiveFeedback -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#CorrectiveFeedback">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#Feedback"/>
+        <rdfs:comment>Feedback that identifies an error and supports correction.</rdfs:comment>
+        <rdfs:label>Corrective feedback</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#CurvedBoundary -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#CurvedBoundary">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricComponent"/>
+        <rdfs:comment>A non-straight boundary segment, such as the boundary of a circle.</rdfs:comment>
+        <rdfs:label>Curved boundary</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#DifficultyLevel -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#DifficultyLevel">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#LearningDesign"/>
+        <rdfs:comment>A classification of the cognitive or procedural challenge of an activity.</rdfs:comment>
+        <rdfs:label>Difficulty level</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#EducationalDomain -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#EducationalDomain">
+        <rdfs:comment>A subject domain represented for learning and tutoring.</rdfs:comment>
+        <rdfs:label>Educational domain</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Explanation -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Explanation">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#LearningActivity"/>
+        <rdfs:comment>Instructional content explaining a concept or procedure.</rdfs:comment>
+        <rdfs:label>Explanation</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ExplanatoryFeedback -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#ExplanatoryFeedback">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#Feedback"/>
+        <rdfs:comment>Feedback that explains the underlying concept or reasoning.</rdfs:comment>
+        <rdfs:label>Explanatory feedback</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Feedback -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Feedback">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#LearningDesign"/>
+        <rdfs:comment>Information returned to a learner in response to an answer or performance.</rdfs:comment>
+        <rdfs:label>Feedback</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#GeometricComponent -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#GeometricComponent">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricEntity"/>
+        <rdfs:comment>A component used to describe a geometric shape.</rdfs:comment>
+        <rdfs:label>Geometric component</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#GeometricEntity -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#GeometricEntity">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#Geometry"/>
+        <rdfs:comment>An abstract or represented geometric object or concept.</rdfs:comment>
+        <rdfs:label>Geometric entity</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#GeometricFormula -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#GeometricFormula">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#Geometry"/>
+        <rdfs:comment>A mathematical expression used to calculate a geometric quantity.</rdfs:comment>
+        <rdfs:label>Geometric formula</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#GeometricProperty -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#GeometricProperty">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricEntity"/>
+        <rdfs:comment>A characteristic used to describe or distinguish geometric shapes.</rdfs:comment>
+        <rdfs:label>Geometric property</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#GeometricShape -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#GeometricShape">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricEntity"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Geometry -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Geometry">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#Mathematics"/>
+        <rdfs:comment>The branch of mathematics concerned with shapes, spatial properties and measurement.</rdfs:comment>
+        <rdfs:label>Geometry</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Hint -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Hint">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#Feedback"/>
+        <rdfs:comment>A prompt that guides a learner without directly giving the answer.</rdfs:comment>
+        <rdfs:label>Hint</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#KnowledgeState -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#KnowledgeState">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#LearnerModel"/>
+        <rdfs:comment>An estimate of a learner&apos;s current mastery of a topic or objective.</rdfs:comment>
+        <rdfs:label>Knowledge state</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Learner -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Learner">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#LearnerModel"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/learn-geometry/ontology#hasKnowledgeState"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/learn-geometry/ontology#KnowledgeState"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>A person using Learn Geometry to study geometry.</rdfs:comment>
+        <rdfs:label>Learner</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#LearnerModel -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#LearnerModel">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#EducationalDomain"/>
+        <rdfs:comment>A representation of an individual learner&apos;s knowledge and learning activity.</rdfs:comment>
+        <rdfs:label>Learner model</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#LearningActivity -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#LearningActivity">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#LearningDesign"/>
+        <rdfs:comment>An instructional activity intended to support an objective.</rdfs:comment>
+        <rdfs:label>Learning activity</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#LearningAttempt -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#LearningAttempt">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#LearnerModel"/>
+        <rdfs:comment>A recorded attempt by a learner to answer a question or complete an activity.</rdfs:comment>
+        <rdfs:label>Learning attempt</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#LearningDesign -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#LearningDesign">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#EducationalDomain"/>
+        <rdfs:comment>A structured element of the instructional design.</rdfs:comment>
+        <rdfs:label>Learning design</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#LearningModule -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#LearningModule">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#LearningDesign"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/learn-geometry/ontology#containsTopic"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/learn-geometry/ontology#LearningTopic"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>A coherent unit of instruction in the Learn Geometry application.</rdfs:comment>
+        <rdfs:label>Learning module</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#LearningObjective -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#LearningObjective">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#LearningDesign"/>
+        <rdfs:comment>A measurable outcome expected of a learner.</rdfs:comment>
+        <rdfs:label>Learning objective</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#LearningResource -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#LearningResource">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#LearningDesign"/>
+        <rdfs:comment>A digital or physical resource used during instruction.</rdfs:comment>
+        <rdfs:label>Learning resource</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#LearningTopic -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#LearningTopic">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#LearningDesign"/>
+        <rdfs:comment>A topic covered within a learning module.</rdfs:comment>
+        <rdfs:label>Learning topic</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Length -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Length">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#MeasurementConcept"/>
+        <rdfs:comment>A one-dimensional measure of distance.</rdfs:comment>
+        <rdfs:label>Length</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#LinearUnit -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#LinearUnit">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#UnitOfMeasure"/>
+        <rdfs:comment>A unit used to measure length or perimeter.</rdfs:comment>
+        <rdfs:label>Linear unit</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#MasteryLevel -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#MasteryLevel">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#LearnerModel"/>
+        <rdfs:comment>A qualitative or quantitative indication of topic mastery.</rdfs:comment>
+        <rdfs:label>Mastery level</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Mathematics -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Mathematics">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#EducationalDomain"/>
+        <rdfs:comment>The mathematical subject area.</rdfs:comment>
+        <rdfs:label>Mathematics</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#MeasurementConcept -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#MeasurementConcept">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#Geometry"/>
+        <rdfs:comment>A concept involving the measurement of a geometric quantity.</rdfs:comment>
+        <rdfs:label>Measurement concept</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#MultipleChoiceQuestion -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#MultipleChoiceQuestion">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#Question"/>
+        <rdfs:comment>A question with a finite set of answer options.</rdfs:comment>
+        <rdfs:label>Multiple-choice question</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#NumberOfSides -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#NumberOfSides">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricProperty"/>
+        <rdfs:comment>The count of straight sides of a polygon.</rdfs:comment>
+        <rdfs:label>Number of sides</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#NumberOfVertices -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#NumberOfVertices">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricProperty"/>
+        <rdfs:comment>The count of vertices of a polygon.</rdfs:comment>
+        <rdfs:label>Number of vertices</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Parallelism -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Parallelism">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricProperty"/>
+        <rdfs:comment>A property describing whether lines remain equidistant and do not meet.</rdfs:comment>
+        <rdfs:label>Parallelism</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Perimeter -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Perimeter">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#MeasurementConcept"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#PerimeterFormula -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#PerimeterFormula">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricFormula"/>
+        <rdfs:comment>A formula for calculating perimeter.</rdfs:comment>
+        <rdfs:label>Perimeter formula</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Perpendicularity -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Perpendicularity">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricProperty"/>
+        <rdfs:comment>A relationship between lines meeting at right angles.</rdfs:comment>
+        <rdfs:label>Perpendicularity</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Polygon -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Polygon">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricShape"/>
+        <rdfs:comment>A closed plane figure formed from a finite number of straight line segments.</rdfs:comment>
+        <rdfs:label>Polygon</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#PracticeActivity -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#PracticeActivity">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#LearningActivity"/>
+        <rdfs:comment>An activity in which a learner practises a concept or skill.</rdfs:comment>
+        <rdfs:label>Practice activity</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#PrerequisiteRelationship -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#PrerequisiteRelationship">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#LearningDesign"/>
+        <rdfs:comment>A dependency indicating knowledge recommended before another topic.</rdfs:comment>
+        <rdfs:label>Prerequisite relationship</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ProgressRecord -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#ProgressRecord">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#LearnerModel"/>
+        <rdfs:comment>A record summarising learner activity or achievement over time.</rdfs:comment>
+        <rdfs:label>Progress record</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Quadrilateral -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Quadrilateral">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#Polygon"/>
+        <rdfs:comment>A polygon with exactly four sides.</rdfs:comment>
+        <rdfs:label>Quadrilateral</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Question -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Question">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#Assessment"/>
+        <rdfs:comment>An assessment item presented to a learner.</rdfs:comment>
+        <rdfs:label>Question</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Quiz -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Quiz">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#Assessment"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/learn-geometry/ontology#hasQuestion"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/learn-geometry/ontology#Question"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>A short formative assessment made up of questions.</rdfs:comment>
+        <rdfs:label>Quiz</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Recommendation -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Recommendation">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#TutoringStrategy"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/learn-geometry/ontology#recommendsActivity"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/learn-geometry/ontology#LearningActivity"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>A suggested learning activity based on learner needs.</rdfs:comment>
+        <rdfs:label>Recommendation</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Rectangle -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Rectangle">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#Quadrilateral"/>
+        <rdfs:comment>A quadrilateral with four right angles and opposite sides equal.</rdfs:comment>
+        <rdfs:label>Rectangle</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#RightAngle -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#RightAngle">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#Angle"/>
+        <rdfs:comment>An angle measuring 90 degrees.</rdfs:comment>
+        <rdfs:label>Right angle</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ShortAnswerQuestion -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#ShortAnswerQuestion">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#Question"/>
+        <rdfs:comment>A question requiring a short textual or numeric response.</rdfs:comment>
+        <rdfs:label>Short-answer question</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Side -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Side">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricComponent"/>
+        <rdfs:comment>A straight line segment forming part of a polygon boundary.</rdfs:comment>
+        <rdfs:label>Side</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#SideEquality -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#SideEquality">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricProperty"/>
+        <rdfs:comment>A property describing whether sides have equal lengths.</rdfs:comment>
+        <rdfs:label>Side equality</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Square -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Square">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#Quadrilateral"/>
+        <rdfs:comment>A quadrilateral with four equal sides and four right angles.</rdfs:comment>
+        <rdfs:label>Square</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#SquareUnit -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#SquareUnit">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#UnitOfMeasure"/>
+        <rdfs:comment>A unit used to measure area.</rdfs:comment>
+        <rdfs:label>Square unit</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Symmetry -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Symmetry">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricProperty"/>
+        <rdfs:comment>A property describing invariance under a reflection or other transformation.</rdfs:comment>
+        <rdfs:label>Symmetry</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Triangle -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Triangle">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#Polygon"/>
+        <rdfs:comment>A polygon with exactly three sides.</rdfs:comment>
+        <rdfs:label>Triangle</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#TutoringStrategy -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#TutoringStrategy">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#EducationalDomain"/>
+        <rdfs:comment>A strategy used by the tutoring engine to support learning.</rdfs:comment>
+        <rdfs:label>Tutoring strategy</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#UnitOfMeasure -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#UnitOfMeasure">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#MeasurementConcept"/>
+        <rdfs:comment>A unit used to express a measurement.</rdfs:comment>
+        <rdfs:label>Unit of measure</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Vertex -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Vertex">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricComponent"/>
+        <rdfs:comment>A point where two sides of a polygon meet.</rdfs:comment>
+        <rdfs:label>Vertex</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#VisualRepresentation -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#VisualRepresentation">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#LearningResource"/>
+        <rdfs:comment>A diagram or visual model representing a geometric concept.</rdfs:comment>
+        <rdfs:label>Visual representation</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Width -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#Width">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#MeasurementConcept"/>
+        <rdfs:comment>A measure across a two-dimensional shape, commonly the shorter dimension of a rectangle.</rdfs:comment>
+        <rdfs:label>Width</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#WorkedExample -->
+
+    <owl:Class rdf:about="https://w3id.org/learn-geometry/ontology#WorkedExample">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/learn-geometry/ontology#LearningActivity"/>
+        <rdfs:comment>A step-by-step demonstration of applying a concept or formula.</rdfs:comment>
+        <rdfs:label>Worked example</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ActivityAreaLesson -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#ActivityAreaLesson">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#Explanation"/>
+        <teachesConcept rdf:resource="https://w3id.org/learn-geometry/ontology#Area"/>
+        <estimatedDurationMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</estimatedDurationMinutes>
+        <rdfs:label>Area explanation</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ActivityAreaWorkedExample -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#ActivityAreaWorkedExample">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#WorkedExample"/>
+        <teachesConcept rdf:resource="https://w3id.org/learn-geometry/ontology#Area"/>
+        <estimatedDurationMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</estimatedDurationMinutes>
+        <rdfs:label>Area worked examples</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ActivityPerimeterLesson -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#ActivityPerimeterLesson">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#Explanation"/>
+        <teachesConcept rdf:resource="https://w3id.org/learn-geometry/ontology#Perimeter"/>
+        <estimatedDurationMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</estimatedDurationMinutes>
+        <rdfs:label>Perimeter explanation</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ActivityPerimeterWorkedExample -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#ActivityPerimeterWorkedExample">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#WorkedExample"/>
+        <teachesConcept rdf:resource="https://w3id.org/learn-geometry/ontology#Perimeter"/>
+        <estimatedDurationMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</estimatedDurationMinutes>
+        <rdfs:label>Perimeter worked examples</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ActivityShapeLesson -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#ActivityShapeLesson">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#Explanation"/>
+        <teachesConcept rdf:resource="https://w3id.org/learn-geometry/ontology#GeometricShape"/>
+        <estimatedDurationMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</estimatedDurationMinutes>
+        <rdfs:label>Shape recognition lesson</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ActivityShapePractice -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#ActivityShapePractice">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#PracticeActivity"/>
+        <supportsObjective rdf:resource="https://w3id.org/learn-geometry/ontology#ObjectiveIdentifyShapes"/>
+        <estimatedDurationMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</estimatedDurationMinutes>
+        <rdfs:label>Shape identification practice</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Area -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#Area">
+        <hasFormula rdf:resource="https://w3id.org/learn-geometry/ontology#RectangleAreaFormula"/>
+        <hasFormula rdf:resource="https://w3id.org/learn-geometry/ontology#SquareAreaFormula"/>
+        <hasUnit rdf:resource="https://w3id.org/learn-geometry/ontology#SquareCentimetre"/>
+        <hasUnit rdf:resource="https://w3id.org/learn-geometry/ontology#SquareMetre"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Beginner -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#Beginner">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#DifficultyLevel"/>
+        <difficultyLabel>Beginner</difficultyLabel>
+        <rdfs:label>Beginner</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Beginning -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#Beginning">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#MasteryLevel"/>
+        <rdfs:label>Beginning</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Centimetre -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#Centimetre">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#LinearUnit"/>
+        <unitSymbol>cm</unitSymbol>
+        <rdfs:label>centimetre (cm)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Challenge -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#Challenge">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#DifficultyLevel"/>
+        <difficultyLabel>Challenge</difficultyLabel>
+        <rdfs:label>Challenge</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#CircleConcept -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#CircleConcept">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#Circle"/>
+        <numberOfSidesValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</numberOfSidesValue>
+        <numberOfVerticesValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</numberOfVerticesValue>
+        <rdfs:comment>A plane figure with a curved boundary and no straight sides or vertices.</rdfs:comment>
+        <rdfs:label>Circle</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#DemoLearner -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#DemoLearner">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#Learner"/>
+        <hasKnowledgeState rdf:resource="https://w3id.org/learn-geometry/ontology#DemoShapeKnowledgeState"/>
+        <hasProgressRecord rdf:resource="https://w3id.org/learn-geometry/ontology#DemoProgressRecord"/>
+        <learnerIdentifier>demo-learner-001</learnerIdentifier>
+        <rdfs:comment>Illustrative individual for testing ontology relations; not a real person&apos;s record.</rdfs:comment>
+        <rdfs:label>Demonstration learner</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#DemoProgressRecord -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#DemoProgressRecord">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#ProgressRecord"/>
+        <progressForModule rdf:resource="https://w3id.org/learn-geometry/ontology#ModuleUnderstanding2DShapes"/>
+        <progressPercentage rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">40.0</progressPercentage>
+        <rdfs:label>Demonstration progress record</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#DemoShapeKnowledgeState -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#DemoShapeKnowledgeState">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#KnowledgeState"/>
+        <hasMasteryLevel rdf:resource="https://w3id.org/learn-geometry/ontology#DevelopingMastery"/>
+        <knowledgeAbout rdf:resource="https://w3id.org/learn-geometry/ontology#TopicShapeIdentification"/>
+        <attemptCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</attemptCount>
+        <correctAttemptCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</correctAttemptCount>
+        <masteryScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.55</masteryScore>
+        <rdfs:label>Demonstration shape knowledge state</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Developing -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#Developing">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#DifficultyLevel"/>
+        <difficultyLabel>Developing</difficultyLabel>
+        <rdfs:label>Developing</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#DevelopingMastery -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#DevelopingMastery">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#MasteryLevel"/>
+        <rdfs:label>Developing</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#FeedbackCorrect -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#FeedbackCorrect">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#ExplanatoryFeedback"/>
+        <feedbackText>Correct. You have applied the concept accurately.</feedbackText>
+        <rdfs:label>Positive correct-answer feedback</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#FeedbackHint -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#FeedbackHint">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#Hint"/>
+        <feedbackText>Start by identifying the information given, then select the matching formula.</feedbackText>
+        <rdfs:label>Step-by-step hint feedback</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#FeedbackReview -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#FeedbackReview">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#CorrectiveFeedback"/>
+        <feedbackText>Not quite. Review the explanation and try the question again.</feedbackText>
+        <rdfs:label>Review-and-retry feedback</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#GeometricShape -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#GeometricShape"/>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#HintRectanglePerimeter -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#HintRectanglePerimeter">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#Hint"/>
+        <hintText>Add the length and width first, then multiply the total by 2.</hintText>
+        <rdfs:label>Perimeter hint for a rectangle</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#HintSquareArea -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#HintSquareArea">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#Hint"/>
+        <hintText>Multiply the side length by itself.</hintText>
+        <rdfs:label>Area hint for a square</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Intermediate -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#Intermediate">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#DifficultyLevel"/>
+        <difficultyLabel>Intermediate</difficultyLabel>
+        <rdfs:label>Intermediate</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Mastered -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#Mastered">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#MasteryLevel"/>
+        <rdfs:label>Mastered</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Metre -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#Metre">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#LinearUnit"/>
+        <unitSymbol>m</unitSymbol>
+        <rdfs:label>metre (m)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ModulePerimeterAndArea -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#ModulePerimeterAndArea">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#LearningModule"/>
+        <containsTopic rdf:resource="https://w3id.org/learn-geometry/ontology#TopicArea"/>
+        <containsTopic rdf:resource="https://w3id.org/learn-geometry/ontology#TopicPerimeter"/>
+        <hasActivity rdf:resource="https://w3id.org/learn-geometry/ontology#ActivityAreaLesson"/>
+        <hasActivity rdf:resource="https://w3id.org/learn-geometry/ontology#ActivityAreaWorkedExample"/>
+        <hasActivity rdf:resource="https://w3id.org/learn-geometry/ontology#ActivityPerimeterLesson"/>
+        <hasActivity rdf:resource="https://w3id.org/learn-geometry/ontology#ActivityPerimeterWorkedExample"/>
+        <hasAssessment rdf:resource="https://w3id.org/learn-geometry/ontology#QuizModuleCheck"/>
+        <hasObjective rdf:resource="https://w3id.org/learn-geometry/ontology#ObjectiveCalculateRectangleArea"/>
+        <hasObjective rdf:resource="https://w3id.org/learn-geometry/ontology#ObjectiveCalculateRectanglePerimeter"/>
+        <hasObjective rdf:resource="https://w3id.org/learn-geometry/ontology#ObjectiveCalculateSquareArea"/>
+        <hasObjective rdf:resource="https://w3id.org/learn-geometry/ontology#ObjectiveCalculateSquarePerimeter"/>
+        <hasObjective rdf:resource="https://w3id.org/learn-geometry/ontology#ObjectiveExplainArea"/>
+        <hasObjective rdf:resource="https://w3id.org/learn-geometry/ontology#ObjectiveExplainPerimeter"/>
+        <rdfs:comment>Introduces perimeter and area calculations for squares and rectangles only.</rdfs:comment>
+        <rdfs:label>Understanding Perimeter and Area</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ModuleUnderstanding2DShapes -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#ModuleUnderstanding2DShapes">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#LearningModule"/>
+        <containsTopic rdf:resource="https://w3id.org/learn-geometry/ontology#TopicShapeIdentification"/>
+        <containsTopic rdf:resource="https://w3id.org/learn-geometry/ontology#TopicShapeProperties"/>
+        <hasActivity rdf:resource="https://w3id.org/learn-geometry/ontology#ActivityShapeLesson"/>
+        <hasActivity rdf:resource="https://w3id.org/learn-geometry/ontology#ActivityShapePractice"/>
+        <hasAssessment rdf:resource="https://w3id.org/learn-geometry/ontology#QuizModuleCheck"/>
+        <hasObjective rdf:resource="https://w3id.org/learn-geometry/ontology#ObjectiveDescribeShapeProperties"/>
+        <hasObjective rdf:resource="https://w3id.org/learn-geometry/ontology#ObjectiveIdentifyShapes"/>
+        <rdfs:comment>Introduces recognition and basic properties of squares, rectangles, triangles and circles.</rdfs:comment>
+        <rdfs:label>Understanding 2D Shapes</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#NotStarted -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#NotStarted">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#MasteryLevel"/>
+        <rdfs:label>Not started</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ObjectiveCalculateRectangleArea -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#ObjectiveCalculateRectangleArea">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#LearningObjective"/>
+        <learningOutcomeText>Learners calculate rectangle area by multiplying length by width.</learningOutcomeText>
+        <rdfs:comment>Learners calculate rectangle area by multiplying length by width.</rdfs:comment>
+        <rdfs:label>Calculate rectangle area</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ObjectiveCalculateRectanglePerimeter -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#ObjectiveCalculateRectanglePerimeter">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#LearningObjective"/>
+        <learningOutcomeText>Learners calculate rectangle perimeter using twice the sum of length and width.</learningOutcomeText>
+        <rdfs:comment>Learners calculate rectangle perimeter using twice the sum of length and width.</rdfs:comment>
+        <rdfs:label>Calculate rectangle perimeter</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ObjectiveCalculateSquareArea -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#ObjectiveCalculateSquareArea">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#LearningObjective"/>
+        <learningOutcomeText>Learners calculate square area by multiplying side length by itself.</learningOutcomeText>
+        <rdfs:comment>Learners calculate square area by multiplying side length by itself.</rdfs:comment>
+        <rdfs:label>Calculate square area</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ObjectiveCalculateSquarePerimeter -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#ObjectiveCalculateSquarePerimeter">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#LearningObjective"/>
+        <learningOutcomeText>Learners calculate square perimeter using four times the side length.</learningOutcomeText>
+        <rdfs:comment>Learners calculate square perimeter using four times the side length.</rdfs:comment>
+        <rdfs:label>Calculate square perimeter</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ObjectiveDescribeShapeProperties -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#ObjectiveDescribeShapeProperties">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#LearningObjective"/>
+        <learningOutcomeText>Learners describe sides, vertices, right angles and equal sides where relevant.</learningOutcomeText>
+        <rdfs:comment>Learners describe sides, vertices, right angles and equal sides where relevant.</rdfs:comment>
+        <rdfs:label>Describe basic shape properties</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ObjectiveExplainArea -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#ObjectiveExplainArea">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#LearningObjective"/>
+        <learningOutcomeText>Learners explain area as the surface enclosed by a two-dimensional shape.</learningOutcomeText>
+        <rdfs:comment>Learners explain area as the surface enclosed by a two-dimensional shape.</rdfs:comment>
+        <rdfs:label>Explain area</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ObjectiveExplainPerimeter -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#ObjectiveExplainPerimeter">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#LearningObjective"/>
+        <learningOutcomeText>Learners explain perimeter as the total distance around a shape.</learningOutcomeText>
+        <rdfs:comment>Learners explain perimeter as the total distance around a shape.</rdfs:comment>
+        <rdfs:label>Explain perimeter</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#ObjectiveIdentifyShapes -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#ObjectiveIdentifyShapes">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#LearningObjective"/>
+        <learningOutcomeText>Learners identify and name the four target two-dimensional shapes.</learningOutcomeText>
+        <rdfs:comment>Learners identify and name the four target two-dimensional shapes.</rdfs:comment>
+        <rdfs:label>Identify square, rectangle, triangle and circle</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Perimeter -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#Perimeter">
+        <hasFormula rdf:resource="https://w3id.org/learn-geometry/ontology#RectanglePerimeterFormula"/>
+        <hasFormula rdf:resource="https://w3id.org/learn-geometry/ontology#SquarePerimeterFormula"/>
+        <hasUnit rdf:resource="https://w3id.org/learn-geometry/ontology#Centimetre"/>
+        <hasUnit rdf:resource="https://w3id.org/learn-geometry/ontology#Metre"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Proficient -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#Proficient">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#MasteryLevel"/>
+        <rdfs:label>Proficient</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Q1OptionCircle -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#Q1OptionCircle">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#AnswerOption"/>
+        <isCorrectOption rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCorrectOption>
+        <optionText>Circle</optionText>
+        <rdfs:label>Circle</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Q1OptionRectangle -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#Q1OptionRectangle">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#AnswerOption"/>
+        <isCorrectOption rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCorrectOption>
+        <optionText>Rectangle</optionText>
+        <rdfs:label>Rectangle</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Q1OptionSquare -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#Q1OptionSquare">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#AnswerOption"/>
+        <isCorrectOption rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isCorrectOption>
+        <optionText>Square</optionText>
+        <rdfs:label>Square</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#Q1OptionTriangle -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#Q1OptionTriangle">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#AnswerOption"/>
+        <isCorrectOption rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isCorrectOption>
+        <optionText>Triangle</optionText>
+        <rdfs:label>Triangle</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#QAreaSquare -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#QAreaSquare">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#CalculationQuestion"/>
+        <hasHint rdf:resource="https://w3id.org/learn-geometry/ontology#HintSquareArea"/>
+        <expectedAnswer>25</expectedAnswer>
+        <questionText>A square has sides of 5 cm. What is its area in square centimetres?</questionText>
+        <rdfs:label>Calculate square area</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#QPerimeterRectangle -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#QPerimeterRectangle">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#CalculationQuestion"/>
+        <hasHint rdf:resource="https://w3id.org/learn-geometry/ontology#HintRectanglePerimeter"/>
+        <expectedAnswer>18</expectedAnswer>
+        <questionText>A rectangle is 6 cm long and 3 cm wide. What is its perimeter?</questionText>
+        <rdfs:label>Calculate rectangle perimeter</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#QShapeSquare -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#QShapeSquare">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#MultipleChoiceQuestion"/>
+        <hasCorrectOption rdf:resource="https://w3id.org/learn-geometry/ontology#Q1OptionSquare"/>
+        <hasOption rdf:resource="https://w3id.org/learn-geometry/ontology#Q1OptionCircle"/>
+        <hasOption rdf:resource="https://w3id.org/learn-geometry/ontology#Q1OptionRectangle"/>
+        <hasOption rdf:resource="https://w3id.org/learn-geometry/ontology#Q1OptionSquare"/>
+        <hasOption rdf:resource="https://w3id.org/learn-geometry/ontology#Q1OptionTriangle"/>
+        <expectedAnswer>Square</expectedAnswer>
+        <questionText>Which shape has four equal sides and four right angles?</questionText>
+        <rdfs:label>Identify the square</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#QuizModuleCheck -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#QuizModuleCheck">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#Quiz"/>
+        <hasQuestion rdf:resource="https://w3id.org/learn-geometry/ontology#QAreaSquare"/>
+        <hasQuestion rdf:resource="https://w3id.org/learn-geometry/ontology#QPerimeterRectangle"/>
+        <hasQuestion rdf:resource="https://w3id.org/learn-geometry/ontology#QShapeSquare"/>
+        <rdfs:label>Sample module knowledge check</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#RecommendationAreaPractice -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#RecommendationAreaPractice">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#Recommendation"/>
+        <recommendsActivity rdf:resource="https://w3id.org/learn-geometry/ontology#ActivityAreaWorkedExample"/>
+        <triggeredByRule rdf:resource="https://w3id.org/learn-geometry/ontology#RuleAreaErrors"/>
+        <recommendationReason>Use after repeated incorrect area attempts.</recommendationReason>
+        <rdfs:label>Recommendation: practise area</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#RecommendationPerimeterPractice -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#RecommendationPerimeterPractice">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#Recommendation"/>
+        <recommendsActivity rdf:resource="https://w3id.org/learn-geometry/ontology#ActivityPerimeterWorkedExample"/>
+        <triggeredByRule rdf:resource="https://w3id.org/learn-geometry/ontology#RulePerimeterErrors"/>
+        <recommendationReason>Use after repeated incorrect perimeter attempts.</recommendationReason>
+        <rdfs:label>Recommendation: practise perimeter</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#RecommendationShapeReview -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#RecommendationShapeReview">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#Recommendation"/>
+        <recommendsActivity rdf:resource="https://w3id.org/learn-geometry/ontology#ActivityShapeLesson"/>
+        <triggeredByRule rdf:resource="https://w3id.org/learn-geometry/ontology#RuleLowShapeAccuracy"/>
+        <recommendationReason>Use when shape-identification performance indicates a knowledge gap.</recommendationReason>
+        <rdfs:label>Recommendation: revise 2D shapes</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#RectangleAreaFormula -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#RectangleAreaFormula">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#AreaFormula"/>
+        <appliesToShape rdf:resource="https://w3id.org/learn-geometry/ontology#RectangleConcept"/>
+        <formulaExpression>length * width</formulaExpression>
+        <formulaText>A = length × width</formulaText>
+        <rdfs:comment>A = length × width</rdfs:comment>
+        <rdfs:label>Rectangle area formula</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#RectangleConcept -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#RectangleConcept">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#Rectangle"/>
+        <hasMeasurementConcept rdf:resource="https://w3id.org/learn-geometry/ontology#Area"/>
+        <hasMeasurementConcept rdf:resource="https://w3id.org/learn-geometry/ontology#Perimeter"/>
+        <allSidesEqual rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</allSidesEqual>
+        <hasParallelPairs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasParallelPairs>
+        <hasRightAngles rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hasRightAngles>
+        <numberOfSidesValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</numberOfSidesValue>
+        <numberOfVerticesValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</numberOfVerticesValue>
+        <oppositeSidesEqual rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</oppositeSidesEqual>
+        <rdfs:comment>A quadrilateral with four right angles and opposite sides equal.</rdfs:comment>
+        <rdfs:label>Rectangle</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#RectanglePerimeterFormula -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#RectanglePerimeterFormula">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#PerimeterFormula"/>
+        <appliesToShape rdf:resource="https://w3id.org/learn-geometry/ontology#RectangleConcept"/>
+        <formulaExpression>2 * (length + width)</formulaExpression>
+        <formulaText>P = 2 × (length + width)</formulaText>
+        <rdfs:comment>P = 2 × (length + width)</rdfs:comment>
+        <rdfs:label>Rectangle perimeter formula</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#RuleAreaErrors -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#RuleAreaErrors">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#AdaptiveRule"/>
+        <ruleActionText>Show an area explanation and recommend a simpler area calculation.</ruleActionText>
+        <ruleConditionText>If a learner makes two or more incorrect area attempts, revisit the meaning of area and provide a square/rectangle area example.</ruleConditionText>
+        <rdfs:comment>If a learner makes two or more incorrect area attempts, revisit the meaning of area and provide a square/rectangle area example.</rdfs:comment>
+        <rdfs:label>Repeated area calculation errors</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#RuleHighMastery -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#RuleHighMastery">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#AdaptiveRule"/>
+        <ruleActionText>Offer the next learning topic or a challenge question.</ruleActionText>
+        <ruleConditionText>If mastery is at least 80% with sufficient attempts, recommend the next topic or a challenge activity.</ruleConditionText>
+        <rdfs:comment>If mastery is at least 80% with sufficient attempts, recommend the next topic or a challenge activity.</rdfs:comment>
+        <rdfs:label>High topic mastery</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#RuleLowShapeAccuracy -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#RuleLowShapeAccuracy">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#AdaptiveRule"/>
+        <ruleActionText>Recommend a shape-recognition explanation followed by beginner-level identification practice.</ruleActionText>
+        <ruleConditionText>If shape-identification accuracy is below 60%, recommend the shape recognition lesson and a beginner practice set.</ruleConditionText>
+        <rdfs:comment>If shape-identification accuracy is below 60%, recommend the shape recognition lesson and a beginner practice set.</rdfs:comment>
+        <rdfs:label>Low accuracy on shape identification</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#RulePerimeterErrors -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#RulePerimeterErrors">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#AdaptiveRule"/>
+        <ruleActionText>Provide a worked example, display the perimeter formula and recommend another perimeter question.</ruleActionText>
+        <ruleConditionText>If a learner makes two or more incorrect perimeter attempts, show the perimeter worked example and a targeted practice question.</ruleConditionText>
+        <rdfs:comment>If a learner makes two or more incorrect perimeter attempts, show the perimeter worked example and a targeted practice question.</rdfs:comment>
+        <rdfs:label>Repeated perimeter calculation errors</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#SquareAreaFormula -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#SquareAreaFormula">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#AreaFormula"/>
+        <appliesToShape rdf:resource="https://w3id.org/learn-geometry/ontology#SquareConcept"/>
+        <formulaExpression>side * side</formulaExpression>
+        <formulaText>A = side × side</formulaText>
+        <rdfs:comment>A = side × side</rdfs:comment>
+        <rdfs:label>Square area formula</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#SquareCentimetre -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#SquareCentimetre">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#SquareUnit"/>
+        <unitSymbol>cm²</unitSymbol>
+        <rdfs:label>square centimetre (cm²)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#SquareConcept -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#SquareConcept">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#Square"/>
+        <hasMeasurementConcept rdf:resource="https://w3id.org/learn-geometry/ontology#Area"/>
+        <hasMeasurementConcept rdf:resource="https://w3id.org/learn-geometry/ontology#Perimeter"/>
+        <allSidesEqual rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</allSidesEqual>
+        <hasParallelPairs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasParallelPairs>
+        <hasRightAngles rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</hasRightAngles>
+        <numberOfSidesValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</numberOfSidesValue>
+        <numberOfVerticesValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</numberOfVerticesValue>
+        <oppositeSidesEqual rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</oppositeSidesEqual>
+        <rdfs:comment>A four-sided polygon with four equal sides and four right angles.</rdfs:comment>
+        <rdfs:label>Square</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#SquareMetre -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#SquareMetre">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#SquareUnit"/>
+        <unitSymbol>m²</unitSymbol>
+        <rdfs:label>square metre (m²)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#SquarePerimeterFormula -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#SquarePerimeterFormula">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#PerimeterFormula"/>
+        <appliesToShape rdf:resource="https://w3id.org/learn-geometry/ontology#SquareConcept"/>
+        <formulaExpression>4 * side</formulaExpression>
+        <formulaText>P = 4 × side</formulaText>
+        <rdfs:comment>P = 4 × side</rdfs:comment>
+        <rdfs:label>Square perimeter formula</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#TopicArea -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#TopicArea">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#LearningTopic"/>
+        <hasPrerequisite rdf:resource="https://w3id.org/learn-geometry/ontology#TopicShapeProperties"/>
+        <teachesConcept rdf:resource="https://w3id.org/learn-geometry/ontology#Area"/>
+        <teachesConcept rdf:resource="https://w3id.org/learn-geometry/ontology#RectangleConcept"/>
+        <teachesConcept rdf:resource="https://w3id.org/learn-geometry/ontology#SquareConcept"/>
+        <rdfs:label>Understanding and calculating area</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#TopicPerimeter -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#TopicPerimeter">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#LearningTopic"/>
+        <hasPrerequisite rdf:resource="https://w3id.org/learn-geometry/ontology#TopicShapeProperties"/>
+        <teachesConcept rdf:resource="https://w3id.org/learn-geometry/ontology#Perimeter"/>
+        <teachesConcept rdf:resource="https://w3id.org/learn-geometry/ontology#RectangleConcept"/>
+        <teachesConcept rdf:resource="https://w3id.org/learn-geometry/ontology#SquareConcept"/>
+        <rdfs:label>Understanding and calculating perimeter</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#TopicShapeIdentification -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#TopicShapeIdentification">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#LearningTopic"/>
+        <teachesConcept rdf:resource="https://w3id.org/learn-geometry/ontology#CircleConcept"/>
+        <teachesConcept rdf:resource="https://w3id.org/learn-geometry/ontology#RectangleConcept"/>
+        <teachesConcept rdf:resource="https://w3id.org/learn-geometry/ontology#SquareConcept"/>
+        <teachesConcept rdf:resource="https://w3id.org/learn-geometry/ontology#TriangleConcept"/>
+        <rdfs:label>Identifying 2D shapes</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#TopicShapeProperties -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#TopicShapeProperties">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#LearningTopic"/>
+        <hasPrerequisite rdf:resource="https://w3id.org/learn-geometry/ontology#TopicShapeIdentification"/>
+        <teachesConcept rdf:resource="https://w3id.org/learn-geometry/ontology#CircleConcept"/>
+        <teachesConcept rdf:resource="https://w3id.org/learn-geometry/ontology#RectangleConcept"/>
+        <teachesConcept rdf:resource="https://w3id.org/learn-geometry/ontology#SquareConcept"/>
+        <teachesConcept rdf:resource="https://w3id.org/learn-geometry/ontology#TriangleConcept"/>
+        <rdfs:label>Properties of 2D shapes</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/learn-geometry/ontology#TriangleConcept -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/learn-geometry/ontology#TriangleConcept">
+        <rdf:type rdf:resource="https://w3id.org/learn-geometry/ontology#Triangle"/>
+        <allSidesEqual rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</allSidesEqual>
+        <numberOfSidesValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</numberOfSidesValue>
+        <numberOfVerticesValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</numberOfVerticesValue>
+        <rdfs:comment>A polygon with three straight sides and three vertices.</rdfs:comment>
+        <rdfs:label>Triangle</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotations
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description rdf:about="https://w3id.org/learn-geometry/ontology#Area">
+        <rdfs:comment>The amount of two-dimensional surface enclosed by a shape.</rdfs:comment>
+        <rdfs:label>Area</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/learn-geometry/ontology#GeometricShape">
+        <rdfs:comment>A two-dimensional shape considered in this learning system.</rdfs:comment>
+        <rdfs:label>Geometric shape</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/learn-geometry/ontology#Perimeter">
+        <rdfs:comment>The total distance around the boundary of a two-dimensional shape.</rdfs:comment>
+        <rdfs:label>Perimeter</rdfs:label>
+    </rdf:Description>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/learn-geometry/ontology#Circle"/>
+            <rdf:Description rdf:about="https://w3id.org/learn-geometry/ontology#Rectangle"/>
+            <rdf:Description rdf:about="https://w3id.org/learn-geometry/ontology#Square"/>
+            <rdf:Description rdf:about="https://w3id.org/learn-geometry/ontology#Triangle"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/learn-geometry/ontology#CorrectiveFeedback"/>
+            <rdf:Description rdf:about="https://w3id.org/learn-geometry/ontology#ExplanatoryFeedback"/>
+            <rdf:Description rdf:about="https://w3id.org/learn-geometry/ontology#Hint"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/learn-geometry/ontology#Explanation"/>
+            <rdf:Description rdf:about="https://w3id.org/learn-geometry/ontology#PracticeActivity"/>
+            <rdf:Description rdf:about="https://w3id.org/learn-geometry/ontology#WorkedExample"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

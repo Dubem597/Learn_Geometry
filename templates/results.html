@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Results | Learn Geometry</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f4f6ff;
+            color: #26334d;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .navbar {
+            background: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .brand {
+            color: #493fc5;
+            font-size: 23px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .user-name {
+            color: #526078;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px 40px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            color: #303b78;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #64718b;
+            line-height: 1.6;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 16px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .result-icon {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        .result-card h2 {
+            color: #343d80;
+            margin-bottom: 8px;
+        }
+
+        .score {
+            font-size: 56px;
+            font-weight: bold;
+            color: #5145ce;
+            margin: 15px 0;
+        }
+
+        .score-description {
+            color: #68748a;
+            font-size: 15px;
+        }
+
+        .score-bar {
+            background: #e8e9f5;
+            height: 13px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 25px auto 5px;
+            max-width: 500px;
+        }
+
+        .score-fill {
+            height: 100%;
+            width: {{ results.percentage }}%;
+            background: #6254dc;
+            border-radius: 20px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 13px;
+            padding: 23px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .summary-card h3 {
+            color: #78829a;
+            font-size: 14px;
+            margin-bottom: 12px;
+            font-weight: normal;
+        }
+
+        .summary-card .number {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .correct-number {
+            color: #168b58;
+        }
+
+        .incorrect-number {
+            color: #d94a43;
+        }
+
+        .total-number {
+            color: #5145ce;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 14px;
+            padding: 27px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .section-card h2 {
+            color: #303b78;
+            font-size: 21px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .topic-card {
+            border: 1px solid #e4e7f2;
+            border-radius: 11px;
+            padding: 18px;
+            margin-bottom: 15px;
+        }
+
+        .topic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .topic-header h3 {
+            margin: 0;
+            color: #34416c;
+            font-size: 17px;
+        }
+
+        .topic-percentage {
+            font-weight: bold;
+            color: #5145ce;
+        }
+
+        .topic-progress {
+            height: 9px;
+            background: #e9eaf3;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .topic-progress-fill {
+            height: 100%;
+            background: #6254dc;
+            border-radius: 20px;
+        }
+
+        .topic-status {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .completed {
+            color: #168b58;
+        }
+
+        .in-progress {
+            color: #d58b20;
+        }
+
+        .topic-detail {
+            color: #718096;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .recommendation {
+            background: #f2f0ff;
+            border-left: 5px solid #6254dc;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 13px;
+            line-height: 1.6;
+        }
+
+        .recommendation strong {
+            color: #463db0;
+        }
+
+        .question-result {
+            border-bottom: 1px solid #e8eaf1;
+            padding: 17px 0;
+        }
+
+        .question-result:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-weight: bold;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .answer-line {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #68748a;
+        }
+
+        .answer-correct {
+            color: #168b58;
+            font-weight: bold;
+        }
+
+        .answer-incorrect {
+            color: #d94a43;
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .action-btn {
+            text-decoration: none;
+            padding: 14px 25px;
+            border-radius: 9px;
+            font-weight: bold;
+            font-size: 14px;
+            display: inline-block;
+        }
+
+        .primary-btn {
+            background: #5145ce;
+            color: white;
+        }
+
+        .secondary-btn {
+            background: #eae9ff;
+            color: #5145ce;
+        }
+
+        .action-btn:hover {
+            opacity: 0.88;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #8790a3;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .result-card {
+                padding: 25px 15px;
+            }
+
+            .score {
+                font-size: 45px;
+            }
+
+            .section-card {
+                padding: 20px 15px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .topic-header {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <a href="{{ url_for('dashboard') }}" class="brand">
+            Learn Geometry
+        </a>
+
+        <span class="user-name">
+            Learner: {{ username }}
+        </span>
+
+    </nav>
+
+
+    <main class="container">
+
+        <!-- PAGE HEADING -->
+        <div class="page-heading">
+
+            <h1>Your Quiz Results 🎉</h1>
+
+            <p>
+                Well done, {{ username }}!
+                Here is a summary of your geometry assessment.
+            </p>
+
+        </div>
+
+
+        <!-- OVERALL RESULT -->
+        <section class="result-card">
+
+            <div class="result-icon">
+
+                {% if results.percentage >= 80 %}
+                    🏆
+                {% elif results.percentage >= 50 %}
+                    ⭐
+                {% else %}
+                    💪
+                {% endif %}
+
+            </div>
+
+            <h2>
+
+                {% if results.percentage >= 80 %}
+                    Excellent Work!
+                {% elif results.percentage >= 50 %}
+                    Good Effort!
+                {% else %}
+                    Keep Practising!
+                {% endif %}
+
+            </h2>
+
+            <div class="score">
+                {{ results.percentage|round(1) }}%
+            </div>
+
+            <p class="score-description">
+                You answered
+                {{ results.correct_answers }}
+                out of
+                {{ results.total_questions }}
+                questions correctly.
+            </p>
+
+            <div class="score-bar">
+
+                <div class="score-fill"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCORE SUMMARY -->
+        <section class="summary-grid">
+
+            <div class="summary-card">
+
+                <h3>Total Questions</h3>
+
+                <div class="number total-number">
+                    {{ results.total_questions }}
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <h3>Correct Answers</h3>
+
+                <div class="number correct-number">
+                    {{ results.correct_answers }}
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <h3>Incorrect Answers</h3>
+
+                <div class="number incorrect-number">
+                    {{ results.incorrect_answers }}
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PERFORMANCE BY TOPIC -->
+        <section class="section-card">
+
+            <h2>Performance by Shape 📊</h2>
+
+            {% for topic in results.topic_results %}
+
+                <div class="topic-card">
+
+                    <div class="topic-header">
+
+                        <h3>
+                            {{ topic.topic_name }}
+                        </h3>
+
+                        <span class="topic-percentage">
+                            {{ topic.percentage|round(1) }}%
+                        </span>
+
+                    </div>
+
+
+                    <div class="topic-progress">
+
+                        <div
+                            class="topic-progress-fill"
+                            style="width: {{ topic.percentage }}%;"
+                        ></div>
+
+                    </div>
+
+
+                    <div>
+
+                        {% if topic.percentage >= 80 %}
+
+                            <span class="topic-status completed">
+                                ✓ Mastery achieved
+                            </span>
+
+                        {% else %}
+
+                            <span class="topic-status in-progress">
+                                Keep practising
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="topic-detail">
+
+                        {{ topic.correct_answers }}
+                        correct out of
+                        {{ topic.total_questions }}
+                        questions.
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+
+        <!-- PERSONALised RECOMMENDATIONS -->
+        <section class="section-card">
+
+            <h2>Your Learning Recommendations 💡</h2>
+
+            {% set needs_practice = [] %}
+
+            {% for topic in results.topic_results %}
+
+                {% if topic.percentage < 80 %}
+
+                    {% set ignored = needs_practice.append(topic.topic_name) %}
+
+                {% endif %}
+
+            {% endfor %}
+
+
+            {% if needs_practice %}
+
+                <div class="recommendation">
+
+                    <strong>Areas to improve:</strong>
+
+                    You may benefit from revisiting
+                    {{ needs_practice|join(", ") }}.
+
+                    Review the shape properties and practise
+                    the questions again.
+
+                </div>
+
+            {% else %}
+
+                <div class="recommendation">
+
+                    <strong>Excellent achievement!</strong>
+
+                    You achieved at least 80% in all four shapes.
+                    You have demonstrated a good understanding
+                    of the topics assessed.
+
+                </div>
+
+            {% endif %}
+
+
+            <div class="recommendation">
+
+                <strong>Keep learning:</strong>
+
+                Continue practising the properties of
+                squares, rectangles, triangles and circles
+                to strengthen your understanding of geometry.
+
+            </div>
+
+        </section>
+
+
+        <!-- INDIVIDUAL QUESTION REVIEW -->
+        <section class="section-card">
+
+            <h2>Review Your Answers 📝</h2>
+
+            {% for response in results.responses %}
+
+                <div class="question-result">
+
+                    <div class="question-text">
+
+                        {{ loop.index }}.
+                        {{ response.question_text }}
+
+                    </div>
+
+
+                    <div class="answer-line">
+
+                        Your answer:
+
+                        {% if response.is_correct %}
+
+                            <span class="answer-correct">
+                                {{ response.learner_answer }} ✓
+                            </span>
+
+                        {% else %}
+
+                            <span class="answer-incorrect">
+                                {{ response.learner_answer }} ✗
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    {% if not response.is_correct %}
+
+                        <div class="answer-line">
+
+                            Correct answer:
+
+                            <span class="answer-correct">
+                                {{ response.correct_answer }}
+                            </span>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+
+        <!-- NAVIGATION BUTTONS -->
+        <div class="action-buttons">
+
+            <a
+                href="{{ url_for('shapes_lesson') }}"
+                class="action-btn primary-btn"
+            >
+                Practise Shapes Again
+            </a>
+
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="action-btn secondary-btn"
+            >
+                Return to Dashboard
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+
+        Learn Geometry | Making Geometry Easy and Enjoyable
+
+    </footer>
+
+</body>
+</html>
